@@ -9,7 +9,7 @@ import {
   mascaraCpf,
   somenteDigitos,
 } from '../utils/validacoes';
-import { cadastrarMock as cadastrar } from '../services/mock';
+import { cadastrar } from '../services/api';
 
 type Campo = 'nome' | 'email' | 'senha' | 'cpf';
 
