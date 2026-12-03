@@ -1,4 +1,4 @@
-import { pool } from '../config/db.js';
+import pool from '../database/connection.js';
 import Usuario from '../models/usuario.model.js';
 
 async function listar() {

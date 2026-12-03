@@ -1,8 +1,8 @@
 import express from 'express';
 import cors from 'cors';
-import { pool } from './config/db.js';
-import usuarioRoutes from './routes/usuario.routes.js';
-import authRoutes from './routes/auth.routes.js';
+import pool from './src/database/connection.js';
+import usuarioRoutes from './src/routes/usuario.routes.js';
+import authRoutes from './src/routes/auth.routes.js';
 
 const app = express();
 
@@ -30,6 +30,10 @@ app.use((erro, req, res, next) => {
 });
 
 const porta = process.env.PORT ?? 3000;
-app.listen(porta, () => {
+app.listen(porta, (erro) => {
+  if (erro) {
+    console.error(`Não foi possível iniciar na porta ${porta}: ${erro.message}`);
+    process.exit(1);
+  }
   console.log(`API rodando em http://localhost:${porta}`);
 });

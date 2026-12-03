@@ -5,11 +5,11 @@ import repo from '../repositories/usuario.repository.js';
 export async function login(req, res) {
   const { email, senha } = req.body ?? {};
 
-  if (!email || !senha) {
+  if (typeof email !== 'string' || typeof senha !== 'string' || !email || !senha) {
     return res.status(400).json({ erro: 'Campos obrigatórios' });
   }
 
-  const usuario = await repo.buscarPorEmail(email);
+  const usuario = await repo.buscarPorEmail(email.trim());
   const senhaConfere = usuario ? await bcrypt.compare(senha, usuario.senhaHash) : false;
 
   if (!senhaConfere) {
